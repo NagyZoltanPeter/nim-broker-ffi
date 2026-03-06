@@ -1,0 +1,37 @@
+# Build artifacts
+build/
+nim_build/
+nimcache/
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.o
+*.obj
+
+# CMake
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.cmake
+!cmake/*.cmake
+!CMakeLists.txt
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Test binaries
+tests/nim/test_*
+!tests/nim/test_*.nim
+
+# Nim
+*.nim.cfg.lock
+nimble.develop
+nimble.paths
+nimbledeps

@@ -1,0 +1,21 @@
+# Platform.cmake — detect platform, set toolchain defaults.
+
+if(WIN32)
+    message(STATUS "Platform: Windows")
+    set(NIMBROKER_PLATFORM "windows")
+    if(MSVC)
+        add_compile_options(/W3 /EHsc)
+    endif()
+elseif(APPLE)
+    message(STATUS "Platform: macOS")
+    set(NIMBROKER_PLATFORM "macosx")
+    if(NOT CMAKE_OSX_ARCHITECTURES)
+        execute_process(COMMAND uname -m
+            OUTPUT_VARIABLE _ARCH OUTPUT_STRIP_TRAILING_WHITESPACE)
+        set(CMAKE_OSX_ARCHITECTURES "${_ARCH}" CACHE STRING "" FORCE)
+    endif()
+    message(STATUS "  arch: ${CMAKE_OSX_ARCHITECTURES}")
+else()
+    message(STATUS "Platform: Linux")
+    set(NIMBROKER_PLATFORM "linux")
+endif()
